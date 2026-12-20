@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="TamsharGame Power-Ups Showcase">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#272A40"/>
+      <stop offset="100%" stop-color="#1E1F2D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="220" rx="22" fill="#181926" stroke="#323650" stroke-width="1.5"/>
+
+  <!-- Card 1: Heart Refill -->
+  <g transform="translate(24, 24)">
+    <rect width="270" height="172" rx="18" fill="url(#cardBg)" stroke="#383D5C" stroke-width="1.2"/>
+    <circle cx="135" cy="58" r="30" fill="#414A73"/>
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FF4659" transform="translate(120, 43) scale(1.25)"/>
+    <rect x="148" y="24" width="38" height="20" rx="10" fill="#596CFF"/>
+    <text x="167" y="38" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#F2F2FF" text-anchor="middle">100</text>
+    <text x="135" y="118" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#F2F2FF" text-anchor="middle">Heart Refill</text>
+    <text x="135" y="141" font-family="system-ui, sans-serif" font-size="13" fill="#939BBE" text-anchor="middle">Restore +1 lost heart</text>
+    <text x="135" y="158" font-family="system-ui, sans-serif" font-size="12" fill="#626987" text-anchor="middle">Stay alive on tight boards</text>
+  </g>
+
+  <!-- Card 2: X-Ray Scan -->
+  <g transform="translate(318, 24)">
+    <rect width="270" height="172" rx="18" fill="url(#cardBg)" stroke="#596CFF" stroke-width="1.5"/>
+    <circle cx="135" cy="58" r="30" fill="#323C73" stroke="#596CFF" stroke-width="2"/>
+    <path d="M135 45c-11 0-20 8-24 13 4 5 13 13 24 13s20-8 24-13c-4-5-13-13-24-13zm0 21a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-12a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="#A9B6F5"/>
+    <rect x="148" y="24" width="38" height="20" rx="10" fill="#596CFF"/>
+    <text x="167" y="38" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#F2F2FF" text-anchor="middle">100</text>
+    <text x="135" y="118" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#F2F2FF" text-anchor="middle">X-Ray Scan</text>
+    <text x="135" y="141" font-family="system-ui, sans-serif" font-size="13" fill="#939BBE" text-anchor="middle">Highlights all clear arrows</text>
+    <text x="135" y="158" font-family="system-ui, sans-serif" font-size="12" fill="#626987" text-anchor="middle">Pulsing exit rays for 5s</text>
+  </g>
+
+  <!-- Card 3: Auto-Clear -->
+  <g transform="translate(612, 24)">
+    <rect width="270" height="172" rx="18" fill="url(#cardBg)" stroke="#383D5C" stroke-width="1.2"/>
+    <circle cx="135" cy="58" r="30" fill="#414A73"/>
+    <path d="M139 40l-16 21h11l-4 15 17-22h-11l3-14z" fill="#FFC857"/>
+    <rect x="148" y="24" width="38" height="20" rx="10" fill="#596CFF"/>
+    <text x="167" y="38" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#F2F2FF" text-anchor="middle">100</text>
+    <text x="135" y="118" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#F2F2FF" text-anchor="middle">Auto-Clear</text>
+    <text x="135" y="141" font-family="system-ui, sans-serif" font-size="13" fill="#939BBE" text-anchor="middle">Instantly extracts best arrow</text>
+    <text x="135" y="158" font-family="system-ui, sans-serif" font-size="12" fill="#626987" text-anchor="middle">Smooth zero-mistake zap</text>
+  </g>
+
+  <!-- Card 4: Hint -->
+  <g transform="translate(906, 24)">
+    <rect width="270" height="172" rx="18" fill="url(#cardBg)" stroke="#383D5C" stroke-width="1.2"/>
+    <circle cx="135" cy="58" r="30" fill="#414A73"/>
+    <path d="M135 40a11 11 0 0 0-6.5 19.9c1.2.9 2 2.3 2 3.8v1.3h9v-1.3c0-1.5.8-2.9 2-3.8A11 11 0 0 0 135 40zm-4 29a4 4 0 0 0 8 0h-8z" fill="#A9B6F5"/>
+    <rect x="148" y="24" width="38" height="20" rx="10" fill="#596CFF"/>
+    <text x="167" y="38" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#F2F2FF" text-anchor="middle">100</text>
+    <text x="135" y="118" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#F2F2FF" text-anchor="middle">Hint</text>
+    <text x="135" y="141" font-family="system-ui, sans-serif" font-size="13" fill="#939BBE" text-anchor="middle">Reveals next safe move</text>
+    <text x="135" y="158" font-family="system-ui, sans-serif" font-size="12" fill="#626987" text-anchor="middle">Animated dashed exit line</text>
+  </g>
+</svg>

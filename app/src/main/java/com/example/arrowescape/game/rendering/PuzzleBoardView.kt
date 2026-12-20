@@ -313,7 +313,8 @@ class PuzzleBoardView(context: Context) : View(context) {
     }
 
     private fun computeBoardMetrics() {
-        val pad = min(width, height) * 0.08f
+        val padRatio = if (boardWidth >= 18 || boardHeight >= 18) 0.035f else 0.08f
+        val pad = min(width, height) * padRatio
         val availW = (width - pad * 2f).coerceAtLeast(48f)
         val availH = (height - pad * 2f).coerceAtLeast(48f)
         cellSize = min(availW / boardWidth, availH / boardHeight)
@@ -327,7 +328,7 @@ class PuzzleBoardView(context: Context) : View(context) {
         if (width <= 0 || height <= 0) return
         computeBoardMetrics()
 
-        val strokeW = (cellSize * 0.27f).coerceAtLeast(4f)
+        val strokeW = (cellSize * 0.27f).coerceAtLeast(2.5f)
         shaftPaint.strokeWidth = strokeW
         shaftPaint.color = palette.primaryLavender.toArgb()
 

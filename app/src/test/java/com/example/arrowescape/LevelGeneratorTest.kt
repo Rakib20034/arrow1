@@ -21,31 +21,57 @@ class LevelGeneratorTest {
         }
     }
 
-    @Test
-    fun `level 1 onwards is expert difficulty with themed shapes and deep chains`() {
-        val level1 = LevelGenerator.generateCampaignLevel(1)
-        val solver1 = PuzzleSolver.solve(level1)
-        assertEquals(BoardShape.HEART, level1.shape)
-        assertTrue("Level 1 should start ultra-hard with >= 28 arrows, got ${level1.arrows.size}", level1.arrows.size >= 28)
-        assertTrue("Level 1 chain depth should be >= 8, got ${solver1.maxChainDepth}", solver1.maxChainDepth >= 8)
+    private fun assertAlwaysOneOrTwoReleasable(label: String, level: com.example.arrowescape.game.models.LevelData) {
+        val solver = PuzzleSolver.solve(level)
+        assertTrue("$label must be solvable", solver.isSolvable)
+        assertEquals("$label solution size must match arrow count", level.arrows.size, solver.solutionOrder.size)
         assertTrue(
-            "Level 1 initial free moves should be scarce (<= 4), got ${solver1.initialRemovableIds.size}",
-            solver1.initialRemovableIds.size <= 4
+            "$label must start with 1 or 2 releasable arrows, got ${solver.initialRemovableIds.size} of ${level.arrows.size}",
+            solver.initialRemovableIds.size in 1..2
         )
-        assertTrue("Level 1 must be solvable", solver1.isSolvable)
 
-        val level2 = LevelGenerator.generateCampaignLevel(2)
-        assertEquals(BoardShape.CAT, level2.shape)
-        assertTrue("Level 2 Cat should have >= 28 arrows, got ${level2.arrows.size}", level2.arrows.size >= 28)
-        assertTrue(PuzzleSolver.solve(level2).isSolvable)
-
-        val level3 = LevelGenerator.generateCampaignLevel(3)
-        assertEquals(BoardShape.BUTTERFLY, level3.shape)
-        assertTrue(PuzzleSolver.solve(level3).isSolvable)
+        // Simulate 5 different random playthrough orders and assert every step has 1 or 2 clear arrows
+        val rng = kotlin.random.Random(level.levelNumber * 31L + 7L)
+        repeat(5) { runIdx ->
+            val remaining = level.arrows.map { com.example.arrowescape.game.engine.Arrow.fromData(it) }.toMutableList()
+            var step = 0
+            while (remaining.isNotEmpty()) {
+                val clear = PuzzleSolver.findAllClearArrows(
+                    arrows = remaining,
+                    boardWidth = level.width,
+                    boardHeight = level.height,
+                    blockedCells = level.blockedCells
+                )
+                assertTrue(
+                    "$label run#$runIdx step#$step must have 1..2 releasable arrows, got ${clear.size} of ${remaining.size} remaining",
+                    clear.size in 1..2
+                )
+                val pick = clear[rng.nextInt(clear.size)]
+                remaining.removeAll { it.id == pick.arrowId }
+                step++
+            }
+        }
     }
 
     @Test
-    fun `all 12 themed board shapes produce spacious valid silhouettes and solvable levels`() {
+    fun `level 1 onwards enforces strictly 1 or 2 releasable arrows at every step`() {
+        val level1 = LevelGenerator.generateCampaignLevel(1)
+        assertEquals(BoardShape.HEART, level1.shape)
+        assertTrue("Level 1 should have >= 18 arrows, got ${level1.arrows.size}", level1.arrows.size >= 18)
+        assertAlwaysOneOrTwoReleasable("Level 1 (HEART)", level1)
+
+        val level2 = LevelGenerator.generateCampaignLevel(2)
+        assertEquals(BoardShape.CAT, level2.shape)
+        assertTrue("Level 2 Cat should have >= 18 arrows, got ${level2.arrows.size}", level2.arrows.size >= 18)
+        assertAlwaysOneOrTwoReleasable("Level 2 (CAT)", level2)
+
+        val level3 = LevelGenerator.generateCampaignLevel(3)
+        assertEquals(BoardShape.BUTTERFLY, level3.shape)
+        assertAlwaysOneOrTwoReleasable("Level 3 (BUTTERFLY)", level3)
+    }
+
+    @Test
+    fun `all 12 themed board shapes enforce 1 or 2 releasable arrows and stay solvable`() {
         for (idx in 1..BoardShape.entries.size) {
             val level = LevelGenerator.generateCampaignLevel(idx)
             val activeCount = level.activeCells().size
@@ -53,9 +79,7 @@ class LevelGeneratorTest {
                 "Shape ${level.shape} should have >= 48 active cells, got $activeCount",
                 activeCount >= 48
             )
-            val solved = PuzzleSolver.solve(level)
-            assertTrue("Level $idx (${level.shape}) must be solvable", solved.isSolvable)
-            assertEquals(level.arrows.size, solved.solutionOrder.size)
+            assertAlwaysOneOrTwoReleasable("Level $idx (${level.shape})", level)
         }
     }
 
@@ -75,34 +99,34 @@ class LevelGeneratorTest {
                 }
             }
 
-            val solved = PuzzleSolver.solve(first)
-            assertTrue("Generated level $lvlNum must be solvable", solved.isSolvable)
-            assertEquals(first.arrows.size, solved.solutionOrder.size)
+            assertAlwaysOneOrTwoReleasable("Tier level $lvlNum", first)
         }
     }
 
     @Test
-    fun `difficulty scales up from early expert levels to late campaign levels`() {
+    fun `difficulty scales up from early bottleneck levels to late campaign levels`() {
         val early = LevelGenerator.generateCampaignLevel(1)
         val mid = LevelGenerator.generateCampaignLevel(45)
         val late = LevelGenerator.generateCampaignLevel(110)
 
-        assertTrue("mid(${mid.arrows.size}) > early(${early.arrows.size})", mid.arrows.size > early.arrows.size)
+        assertTrue("mid.width(${mid.width}) > early.width(${early.width})", mid.width > early.width)
         assertTrue("late.width(${late.width}) >= mid.width(${mid.width})", late.width >= mid.width)
-        assertTrue("late(${late.arrows.size}) >= mid(${mid.arrows.size})", late.arrows.size >= mid.arrows.size)
+        assertAlwaysOneOrTwoReleasable("Early(1)", early)
+        assertAlwaysOneOrTwoReleasable("Mid(45)", mid)
+        assertAlwaysOneOrTwoReleasable("Late(110)", late)
     }
 
     @Test
-    fun `daily challenge, relaxed, and challenge modes generate valid deterministic levels`() {
+    fun `daily challenge, relaxed, and challenge modes enforce 1 or 2 releasable arrows`() {
         val dailyA = LevelGenerator.generateDailyChallenge("2026-12-10", 20797)
         val dailyB = LevelGenerator.generateDailyChallenge("2026-12-10", 20797)
         assertEquals(dailyA, dailyB)
-        assertTrue(PuzzleSolver.solve(dailyA).isSolvable)
+        assertAlwaysOneOrTwoReleasable("Daily", dailyA)
 
         val relaxed = LevelGenerator.generateModeLevel(5, GameMode.RELAXED)
-        assertTrue(PuzzleSolver.solve(relaxed).isSolvable)
+        assertAlwaysOneOrTwoReleasable("Relaxed", relaxed)
 
         val challenge = LevelGenerator.generateModeLevel(3, GameMode.CHALLENGE)
-        assertTrue(PuzzleSolver.solve(challenge).isSolvable)
+        assertAlwaysOneOrTwoReleasable("Challenge", challenge)
     }
 }

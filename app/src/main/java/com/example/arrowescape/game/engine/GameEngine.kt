@@ -296,6 +296,7 @@ class GameEngine {
                 if (current.heartRefillsRemaining <= 0) return false
                 current.copy(heartRefillsRemaining = current.heartRefillsRemaining - 1)
             }
+            PowerUpType.SUPER_SOLVE -> current
         }
         _state.value = updated
         return true

@@ -88,6 +88,7 @@ fun ArrowEscapeApp(viewModel: GameViewModel) {
     val isGeneratingLevel by viewModel.isGeneratingLevel.collectAsStateWithLifecycle()
     val hintEmptyMessage by viewModel.hintEmptyMessage.collectAsStateWithLifecycle()
     val powerUpMessage by viewModel.powerUpMessage.collectAsStateWithLifecycle()
+    val isSuperSolving by viewModel.isSuperSolving.collectAsStateWithLifecycle()
     val perfTelemetry by viewModel.perfTelemetry.collectAsStateWithLifecycle()
 
     ArrowEscapeTheme(themeMode = settings.themeMode) {
@@ -305,15 +306,19 @@ fun ArrowEscapeApp(viewModel: GameViewModel) {
                                     onResume = viewModel::resumeGame,
                                     onNextLevel = viewModel::advanceToNextLevel,
                                     onBackToMenu = {
+                                        viewModel.stopSuperPowerUp(showMessage = false)
                                         navController.popBackStack()
                                     },
                                     autoClearsRemaining = gameState.autoClearsRemaining,
                                     xRaysRemaining = gameState.xRaysRemaining,
                                     heartRefillsRemaining = gameState.heartRefillsRemaining,
+                                    isSuperSolving = isSuperSolving,
                                     powerUpMessage = powerUpMessage,
                                     onUseAutoClear = viewModel::useAutoClear,
                                     onUseXRay = viewModel::useXRay,
                                     onUseHeartRefill = viewModel::useHeartRefill,
+                                    onActivateSuperPowerUp = viewModel::activateSuperPowerUp,
+                                    onStopSuperPowerUp = { viewModel.stopSuperPowerUp(showMessage = true) },
                                     onDismissPowerUpMessage = viewModel::dismissPowerUpMessage
                                 )
                             }

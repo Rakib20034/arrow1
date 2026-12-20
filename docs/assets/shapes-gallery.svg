@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 264" width="1200" height="264" role="img" aria-label="12 Themed Board Shapes in TamsharGame">
+  <rect width="1200" height="264" rx="22" fill="#181926" stroke="#323650" stroke-width="1.5"/>
+  <text x="600" y="36" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#596CFF" text-anchor="middle">12 THEMED SILHOUETTE BOARDS</text>
+
+  <!-- Row 1 (6 shapes) -->
+  <!-- 1. Love Heart -->
+  <g transform="translate(32, 54)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <path d="M87 56l-2.5-2.3C75.6 45.6 70 40.5 70 34.2 70 29 74 25 79.2 25c3 0 5.8 1.4 7.8 3.6 2-2.2 4.8-3.6 7.8-3.6C100 25 104 29 104 34.2c0 6.3-5.6 11.4-14.5 19.5L87 56z" fill="#FF4659"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Love Heart</text>
+  </g>
+  <!-- 2. Cat -->
+  <g transform="translate(224, 54)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <path d="M68 38l4-16 11 10h8l11-10 4 16a20 17 0 1 1-38 0z" fill="#A9B6F5"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Cat</text>
+  </g>
+  <!-- 3. Butterfly -->
+  <g transform="translate(416, 54)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <ellipse cx="75" cy="34" rx="11" ry="9" fill="#596CFF"/>
+    <ellipse cx="99" cy="34" rx="11" ry="9" fill="#596CFF"/>
+    <ellipse cx="77" cy="48" rx="8" ry="7" fill="#A9B6F5"/>
+    <ellipse cx="97" cy="48" rx="8" ry="7" fill="#A9B6F5"/>
+    <rect x="84.5" y="25" width="5" height="29" rx="2.5" fill="#F2F2FF"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Butterfly</text>
+  </g>
+  <!-- 4. Star -->
+  <g transform="translate(608, 54)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <polygon points="87,21 92.5,34 106,35 95.5,44 98.8,57 87,50 75.2,57 78.5,44 68,35 81.5,34" fill="#FFC857"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Star</text>
+  </g>
+  <!-- 5. Fish -->
+  <g transform="translate(800, 54)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <ellipse cx="81" cy="41" rx="16" ry="11" fill="#4ADE80"/>
+    <polygon points="94,41 108,30 108,52" fill="#4ADE80"/>
+    <circle cx="74" cy="39" r="2.2" fill="#181926"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Fish</text>
+  </g>
+  <!-- 6. Crown -->
+  <g transform="translate(992, 54)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <polygon points="67,53 67,29 77,40 87,24 97,40 107,29 107,53" fill="#FFC857"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Crown</text>
+  </g>
+
+  <!-- Row 2 (6 shapes) -->
+  <!-- 7. Bear -->
+  <g transform="translate(32, 156)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <circle cx="71" cy="29" r="7" fill="#A9B6F5"/>
+    <circle cx="103" cy="29" r="7" fill="#A9B6F5"/>
+    <circle cx="87" cy="42" r="16" fill="#A9B6F5"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Bear</text>
+  </g>
+  <!-- 8. Hourglass -->
+  <g transform="translate(224, 156)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <polygon points="69,24 105,24 92,40 105,56 69,56 82,40" fill="#B9C4FA"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Hourglass</text>
+  </g>
+  <!-- 9. Diamond -->
+  <g transform="translate(416, 156)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <polygon points="87,21 106,40 87,59 68,40" fill="#596CFF"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Diamond</text>
+  </g>
+  <!-- 10. Cross -->
+  <g transform="translate(608, 156)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <path d="M79 23h16v10h10v14H95v10H79V47H69V33h10V23z" fill="#A9B6F5"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Cross</text>
+  </g>
+  <!-- 11. Octagon -->
+  <g transform="translate(800, 156)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <polygon points="79,23 95,23 105,33 105,47 95,57 79,57 69,47 69,33" fill="#4ADE80"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Octagon</text>
+  </g>
+  <!-- 12. Classic -->
+  <g transform="translate(992, 156)">
+    <rect width="174" height="88" rx="14" fill="#23263A" stroke="#363B59"/>
+    <rect x="67" y="25" width="40" height="30" rx="6" fill="#596CFF"/>
+    <text x="87" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#F2F2FF" text-anchor="middle">Classic</text>
+  </g>
+</svg>

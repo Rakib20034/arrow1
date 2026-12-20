@@ -260,7 +260,8 @@ enum class PowerUpType(val label: String) {
     HINT("Hint"),
     AUTO_CLEAR("Auto-Clear"),
     X_RAY("X-Ray Scan"),
-    HEART_REFILL("Heart Refill")
+    HEART_REFILL("Heart Refill"),
+    SUPER_SOLVE("Super Clear")
 }
 
 data class PlayerProgress(

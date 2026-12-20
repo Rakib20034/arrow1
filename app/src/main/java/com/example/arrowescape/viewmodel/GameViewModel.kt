@@ -80,7 +80,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val _powerUpMessage = MutableStateFlow<String?>(null)
     val powerUpMessage: StateFlow<String?> = _powerUpMessage.asStateFlow()
 
+    private val _isSuperSolving = MutableStateFlow(false)
+    val isSuperSolving: StateFlow<Boolean> = _isSuperSolving.asStateFlow()
+
     private var xrayJob: Job? = null
+    private var superSolveJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -96,6 +100,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun startCampaignLevel(levelNumber: Int, preferResumeSnapshot: Boolean = false) {
+        stopSuperPowerUp(showMessage = false)
         viewModelScope.launch {
             _isGeneratingLevel.value = true
             val snapshot = if (preferResumeSnapshot) repository.getActiveSnapshotOnce() else null
@@ -113,6 +118,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun startDailyChallenge() {
+        stopSuperPowerUp(showMessage = false)
         viewModelScope.launch {
             _isGeneratingLevel.value = true
             val dateKey = GameRepository.todayDateKey()
@@ -132,6 +138,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun startModeLevel(mode: GameMode, levelNumber: Int) {
+        stopSuperPowerUp(showMessage = false)
         viewModelScope.launch {
             _isGeneratingLevel.value = true
             val level = withContext(Dispatchers.Default) {
@@ -145,6 +152,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun resumeSavedSnapshotIfAny(): Boolean {
         val snap = activeSnapshot.value ?: return false
+        stopSuperPowerUp(showMessage = false)
         viewModelScope.launch {
             _isGeneratingLevel.value = true
             val level = withContext(Dispatchers.Default) {
@@ -163,6 +171,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun onArrowTapped(arrowId: Int) {
+        if (_isSuperSolving.value) return
         cancelXRayJob()
         soundManager.playSelect()
         when (val outcome = engine.tapArrow(arrowId)) {
@@ -196,6 +205,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 repository.recordArrowStats(extractedDelta = 1, mistakesDelta = 0)
             }
             if (after.phase == GamePhase.LEVEL_COMPLETED) {
+                stopSuperPowerUp(showMessage = false)
                 soundManager.playLevelComplete()
                 hapticsManager.levelCompleted()
                 repository.recordLevelCompleted(
@@ -208,6 +218,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 )
             } else {
                 persistSnapshot()
+                if (_isSuperSolving.value && after.phase == GamePhase.PLAYING && after.remainingArrows.isNotEmpty()) {
+                    superSolveJob?.cancel()
+                    superSolveJob = viewModelScope.launch {
+                        delay(GameConstants.SUPER_SOLVE_STEP_DELAY_MS)
+                        launchNextSuperArrow()
+                    }
+                }
             }
         }
     }
@@ -222,6 +239,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun requestHint() {
+        if (_isSuperSolving.value) return
         val currentState = engine.state.value
         if (currentState.phase != GamePhase.PLAYING) return
         if (currentState.activeHint != null) {
@@ -247,6 +265,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun useAutoClear() {
+        if (_isSuperSolving.value) return
         val currentState = engine.state.value
         if (currentState.phase != GamePhase.PLAYING || currentState.remainingArrows.isEmpty()) return
 
@@ -270,6 +289,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun useXRay() {
+        if (_isSuperSolving.value) return
         val currentState = engine.state.value
         if (currentState.phase != GamePhase.PLAYING) return
         if (currentState.xrayHints.isNotEmpty()) {
@@ -297,6 +317,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun useHeartRefill() {
+        if (_isSuperSolving.value) return
         val currentState = engine.state.value
         if (currentState.phase != GamePhase.PLAYING) return
         if (currentState.unlimitedHearts) {
@@ -325,6 +346,55 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun activateSuperPowerUp(password: String): Boolean {
+        if (!GameConstants.isSuperPowerUpPasswordValid(password)) {
+            soundManager.playBlocked()
+            hapticsManager.errorBump()
+            return false
+        }
+        val currentState = engine.state.value
+        if (currentState.phase != GamePhase.PLAYING || currentState.remainingArrows.isEmpty()) {
+            return true
+        }
+        cancelXRayJob()
+        engine.clearHint()
+        _isSuperSolving.value = true
+        soundManager.playPowerUp()
+        hapticsManager.extractSuccess()
+        _powerUpMessage.value = "Super Power-Up active! Clearing board..."
+        launchNextSuperArrow()
+        return true
+    }
+
+    fun stopSuperPowerUp(showMessage: Boolean = true) {
+        superSolveJob?.cancel()
+        superSolveJob = null
+        if (_isSuperSolving.value) {
+            _isSuperSolving.value = false
+            if (showMessage) {
+                _powerUpMessage.value = "Super Power-Up stopped"
+            }
+        }
+    }
+
+    private fun launchNextSuperArrow() {
+        if (!_isSuperSolving.value) return
+        val currentState = engine.state.value
+        if (currentState.phase != GamePhase.PLAYING || currentState.remainingArrows.isEmpty()) {
+            if (currentState.remainingArrows.isEmpty() || currentState.phase != GamePhase.ARROW_MOVING) {
+                stopSuperPowerUp(showMessage = false)
+            }
+            return
+        }
+        when (engine.triggerAutoClear()) {
+            is TapOutcome.Extracted -> {
+                soundManager.playExtract()
+                hapticsManager.tapLight()
+            }
+            else -> stopSuperPowerUp(showMessage = false)
+        }
+    }
+
     fun dismissHintMessage() {
         _hintEmptyMessage.value = false
     }
@@ -335,6 +405,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun restartCurrentLevel() {
+        stopSuperPowerUp(showMessage = false)
         cancelXRayJob()
         soundManager.playButtonClick()
         hapticsManager.tapLight()
@@ -345,6 +416,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun pauseGame() {
+        stopSuperPowerUp(showMessage = false)
         engine.pause()
         viewModelScope.launch { persistSnapshot() }
     }
@@ -399,6 +471,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     override fun onCleared() {
+        stopSuperPowerUp(showMessage = false)
         cancelXRayJob()
         frameMetricsMonitor.stop()
         soundManager.release()

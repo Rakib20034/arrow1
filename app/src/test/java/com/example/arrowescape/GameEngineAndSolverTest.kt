@@ -258,4 +258,43 @@ class GameEngineAndSolverTest {
         assertEquals(100, engine.state.value.xRaysRemaining)
         assertEquals(100, engine.state.value.heartRefillsRemaining)
     }
+
+    @Test
+    fun `super power-up password accepts Chane or chane and clears entire level one by one`() {
+        assertTrue(com.example.arrowescape.core.constants.GameConstants.isSuperPowerUpPasswordValid("Chane"))
+        assertTrue(com.example.arrowescape.core.constants.GameConstants.isSuperPowerUpPasswordValid("chane"))
+        assertTrue(com.example.arrowescape.core.constants.GameConstants.isSuperPowerUpPasswordValid("  Chane  "))
+        assertFalse(com.example.arrowescape.core.constants.GameConstants.isSuperPowerUpPasswordValid("CHANE"))
+        assertFalse(com.example.arrowescape.core.constants.GameConstants.isSuperPowerUpPasswordValid("wrong"))
+        assertFalse(com.example.arrowescape.core.constants.GameConstants.isSuperPowerUpPasswordValid(""))
+
+        val level = LevelData(
+            levelNumber = 1,
+            width = 4,
+            height = 4,
+            arrows = listOf(
+                ArrowData(1, listOf(GridPoint(0, 0), GridPoint(1, 0)), Direction.RIGHT),
+                ArrowData(2, listOf(GridPoint(2, 0), GridPoint(3, 0)), Direction.RIGHT),
+                ArrowData(3, listOf(GridPoint(0, 2), GridPoint(0, 3)), Direction.DOWN)
+            )
+        )
+        val engine = GameEngine()
+        engine.loadLevel(level, GameMode.CAMPAIGN)
+
+        // SUPER_SOLVE does not deduct normal power-up counts
+        assertTrue(engine.consumePowerUp(PowerUpType.SUPER_SOLVE))
+        assertEquals(100, engine.state.value.hintsRemaining)
+        assertEquals(100, engine.state.value.autoClearsRemaining)
+
+        // Sequential auto-clear extracts arrows one by one to LEVEL_COMPLETED
+        var steps = 0
+        while (engine.state.value.remainingArrows.isNotEmpty()) {
+            val outcome = engine.triggerAutoClear()
+            assertTrue("Step $steps must extract a clear arrow", outcome is TapOutcome.Extracted)
+            engine.onExtractionAnimationFinished()
+            steps++
+        }
+        assertEquals(3, steps)
+        assertEquals(GamePhase.LEVEL_COMPLETED, engine.state.value.phase)
+    }
 }

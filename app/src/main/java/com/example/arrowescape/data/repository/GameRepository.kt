@@ -101,6 +101,7 @@ class GameRepository(
                 if (profile.heartRefillsRemaining <= 0) return false
                 profile.copy(heartRefillsRemaining = profile.heartRefillsRemaining - 1)
             }
+            PowerUpType.SUPER_SOLVE -> return true
         }
         dao.upsertProfile(updated)
         return true

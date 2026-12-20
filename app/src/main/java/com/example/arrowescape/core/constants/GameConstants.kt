@@ -21,7 +21,14 @@ object GameConstants {
     const val ANIM_HEART_LOSS_DURATION_MS = 450L
     const val ANIM_HINT_PULSE_DURATION_MS = 1800L
     const val ANIM_XRAY_DURATION_MS = 5000L
+    const val SUPER_SOLVE_STEP_DELAY_MS = 45L
 
     const val MIN_BOARD_ZOOM = 0.85f
-    const val MAX_BOARD_ZOOM = 2.75f
+    const val MAX_BOARD_ZOOM = 4.5f
+
+    private val SUPER_POWERUP_PASSWORDS = setOf("Chane", "chane")
+
+    fun isSuperPowerUpPasswordValid(input: String): Boolean {
+        return input.trim() in SUPER_POWERUP_PASSWORDS
+    }
 }
