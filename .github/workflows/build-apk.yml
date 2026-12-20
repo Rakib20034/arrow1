@@ -1,11 +1,14 @@
-name: Build Android APK
+name: Build Android APK & Release
 
 on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-apk:
+  build-and-release:
     runs-on: ubuntu-latest
 
     steps:
@@ -46,10 +49,40 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
+      - name: Prepare release APK and tag
+        id: release_meta
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            VER=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n1)
+            VER=${VER:-1.0}
+            TAG="v${VER}.${GITHUB_RUN_NUMBER}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          rm -rf dist
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/*.apk "dist/TamsharGame-${TAG}.apk"
+
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: TamsharGame-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: dist/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Create GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_meta.outputs.tag }}
+          name: TamsharGame ${{ steps.release_meta.outputs.tag }}
+          body: |
+            Automated Android APK build for **TamsharGame** (${{ steps.release_meta.outputs.tag }}).
+
+            Download the `.apk` file below under **Assets** and install it on your Android device (enable *Install unknown apps* if prompted).
+          files: dist/*.apk
+          generate_release_notes: true
+          make_latest: true
+          draft: false
+          prerelease: false
