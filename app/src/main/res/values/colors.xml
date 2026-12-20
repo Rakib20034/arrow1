@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_bg">#FF1E1F2D</color>
+    <color name="navy_surface">#FF292C40</color>
+    <color name="lavender_primary">#FFA9B6F5</color>
+    <color name="accent_blue">#FF596CFF</color>
+</resources>

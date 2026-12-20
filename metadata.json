@@ -1,0 +1,6 @@
+{
+  "name": "TamsharGame",
+  "description": "A minimalist dark-navy arrow extraction puzzle game with 120 FPS Canvas rendering, procedural level generation, and offline persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
